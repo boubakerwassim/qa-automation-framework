@@ -1,17 +1,20 @@
-class LoginPage:
+from playwright_framework.pages.base_page import BasePage
+
+
+class LoginPage(BasePage):
 
     URL = "https://the-internet.herokuapp.com/login"
 
     def __init__(self, page):
-        self.page = page
+        super().__init__(page)
 
     def open(self):
-        self.page.goto(self.URL)
+        super().open(self.URL)
 
     def login(self, username, password):
-        self.page.locator("#username").fill(username)
-        self.page.locator("#password").fill(password)
-        self.page.locator("button[type='submit']").click()
+        self.fill("#username", username)
+        self.fill("#password", password)
+        self.click("button[type='submit']")
 
     def success_message(self):
-        return self.page.locator("#flash").text_content()
+        return self.text("#flash")
